@@ -1,0 +1,43 @@
+<!-- src/app/components/subcomisiones/subcomisiones-form/subcomisiones-form.component.html -->
+<h2 mat-dialog-title>
+  {{ editMode ? 'Editar Subcomisión' : 'Nueva Subcomisión' }}
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <form [formGroup]="form" class="space-y-4">
+    <!-- Nombre -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Nombre *</mat-label>
+      <input
+        matInput
+        formControlName="nombre"
+        placeholder="Ej: Logística, Protocolo, etc."
+      />
+      @if (form.get('nombre')?.hasError('required')) {
+        <mat-error>El nombre es obligatorio</mat-error>
+      }
+      @if (form.get('nombre')?.hasError('minlength')) {
+        <mat-error>Debe tener al menos 2 caracteres</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Activo -->
+    <div class="flex items-center">
+      <mat-slide-toggle formControlName="activo">
+        Activa
+      </mat-slide-toggle>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="form.invalid"
+  >
+    {{ editMode ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>

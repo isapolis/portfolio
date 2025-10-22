@@ -1,0 +1,30 @@
+.subcomisiones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.subcomision-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.estado-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.estado-badge.activo {
+  background-color: #e6f4ea;
+  color: #137333;
+}
+
+.estado-badge.inactivo {
+  background-color: #fce8e6;
+  color: #c5221f;
+}

@@ -1,0 +1,12 @@
+<mat-toolbar color="primary">
+  <span>{{ title }}</span>
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/asistentes">Asistentes</button>
+  <button mat-button routerLink="/subcomisiones">Subcomisiones</button>
+  <button mat-button routerLink="/asistentes/bulk">Registro Masivo</button>
+</mat-toolbar>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>

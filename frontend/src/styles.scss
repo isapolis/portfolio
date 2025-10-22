@@ -1,0 +1,18 @@
+/* src/styles.scss */
+
+/* Importa tipografía y estilos base */
+@use '@angular/material' as mat;
+
+/* Estilos globales */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+/* Puedes agregar aquí tus estilos globales o variables personalizadas */
+.container {
+  padding: 16px;
+}
+

@@ -1,0 +1,90 @@
+<!-- src/app/components/asistentes/asistentes-form/asistentes-form.component.html -->
+<h2 mat-dialog-title>
+  {{ editMode ? 'Editar Asistente' : 'Nuevo Asistente' }}
+</h2>
+
+<mat-dialog-content class="mat-typography">
+  <form [formGroup]="form" class="space-y-4">
+    <!-- Subcomisión -->
+    <!-- Solo mostrar subcomisión al CREAR -->
+      @if (!editMode) {
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Subcomisión *</mat-label>
+          <mat-select formControlName="subComisionId" required>
+            @for (sub of subcomisiones(); track sub.id) {
+              <mat-option [value]="sub.id">
+                {{ sub.nombre }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (form.get('subComisionId')?.hasError('required')) {
+            <mat-error>La subcomisión es obligatoria</mat-error>
+          }
+        </mat-form-field>
+      }
+
+    <!-- Nombre completo -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Apellidos y Nombres *</mat-label>
+      <input matInput formControlName="apellidos_nombres" placeholder="Ej: Pérez López, Juan" />
+      @if (form.get('apellidos_nombres')?.hasError('required')) {
+        <mat-error>Este campo es obligatorio</mat-error>
+      }
+      @if (form.get('apellidos_nombres')?.hasError('minlength')) {
+        <mat-error>Mínimo 2 caracteres</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Responsables -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Responsables</mat-label>
+      <input matInput formControlName="responsables" placeholder="Lista de nombres" />
+    </mat-form-field>
+
+    <!-- DNI -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>DNI</mat-label>
+      <input matInput formControlName="dni" placeholder="12345678" />
+      @if (form.get('dni')?.hasError('dniInvalido')) {
+        <mat-error>El DNI debe tener 8 dígitos</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Celular -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Celular</mat-label>
+      <input matInput formControlName="celular" placeholder="987654321" />
+      @if (form.get('celular')?.hasError('celularInvalido')) {
+        <mat-error>El celular debe tener 9 dígitos</mat-error>
+      }
+    </mat-form-field>
+
+    <!-- Cargo -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Cargo</mat-label>
+      <input matInput formControlName="cargo" placeholder="Coordinador, etc." />
+    </mat-form-field>
+
+    <!-- Comunidad Nativa -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Comunidad Nativa</mat-label>
+      <input matInput formControlName="comunidad_nativa" placeholder="Nombre de la comunidad" />
+    </mat-form-field>
+
+    <!-- Distrito -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Distrito</mat-label>
+      <input matInput formControlName="distrito" placeholder="Nombre del distrito" />
+    </mat-form-field>
+
+    <!-- Asistió -->
+    <mat-checkbox formControlName="asistio">¿Asistió al evento?</mat-checkbox>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="form.invalid">
+    {{ editMode ? 'Actualizar' : 'Guardar' }}
+  </button>
+</mat-dialog-actions>

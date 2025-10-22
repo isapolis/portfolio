@@ -1,0 +1,14 @@
+/* src/app/components/asistentes/asistentes-form/asistentes-form.component.scss */
+mat-dialog-content {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.space-y-4 > * {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+mat-checkbox {
+  margin-top: 0.5rem;
+}

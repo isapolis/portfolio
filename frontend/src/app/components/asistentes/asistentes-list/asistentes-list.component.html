@@ -1,0 +1,84 @@
+<div class="list-container">
+  <h2>Listado de Asistentes</h2>
+
+  <!-- ✅ Campo de búsqueda -->
+  <mat-form-field class="search-field">
+    <mat-label>Buscar por DNI o nombre</mat-label>
+    <input
+      matInput
+      #searchInput
+      (input)="onSearch($any($event.target).value)"
+      placeholder="Ej: 12345678 o Pérez López"
+      autocomplete="off"
+    />
+    @if (searchTerm()) {
+      <button matSuffix mat-icon-button aria-label="Limpiar" (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="abrirFormulario()">
+    <mat-icon>add</mat-icon> Nuevo Asistente
+  </button>
+
+  <table mat-table [dataSource]="asistentesFiltrados()" class="mat-elevation-z8 full-width">
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>ID</th>
+      <td mat-cell *matCellDef="let a">{{ a.id }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="apellidos_nombres">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let a">{{ a.apellidos_nombres }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dni">
+      <th mat-header-cell *matHeaderCellDef>DNI</th>
+      <td mat-cell *matCellDef="let a">{{ a.dni || '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="comunidad_nativa">
+      <th mat-header-cell *matHeaderCellDef>Comunidad Nativa</th>
+      <td mat-cell *matCellDef="let a">{{ a.comunidad_nativa || '—' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="cargo">
+      <th mat-header-cell *matHeaderCellDef>Cargo</th>
+      <td mat-cell *matCellDef="let a">{{ a.cargo || '—' }}</td>
+    </ng-container>
+
+    <!-- Reemplaza el bloque de la columna "asistio" -->
+    <ng-container matColumnDef="asistio">
+      <th mat-header-cell *matHeaderCellDef>Asistió</th>
+      <td mat-cell *matCellDef="let a">
+        <button
+          mat-raised-button
+          [color]="a.asistio ? 'success' : 'warn'"
+          (click)="toggleAsistencia(a)"
+          class="text-white"
+        >
+          {{ a.asistio ? 'Sí' : 'No' }}
+        </button>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let a">
+        <button mat-icon-button color="primary" (click)="verDetalle(a.id)">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button color="accent" (click)="abrirFormulario(a)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="eliminar(a.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

@@ -1,0 +1,50 @@
+/* src/app/components/asistentes/asistentes-bulk/asistentes-bulk.component.scss */
+mat-form-field {
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: left;
+}
+
+// Opcional: mejorar el espaciado en móviles
+@media (max-width: 640px) {
+  .max-w-4xl {
+    max-width: 100% !important;
+    padding: 0.5rem;
+  }
+
+  table {
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem !important;
+  }
+}
+
+.file-upload-container {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.file-upload-label {
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.file-upload-input {
+  padding: 0.5em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: white;
+}

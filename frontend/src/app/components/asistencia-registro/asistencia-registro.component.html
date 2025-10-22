@@ -1,0 +1,45 @@
+<!-- <div class="registro-container">
+  <h1 class="titulo">Registro de Asistencia</h1>
+
+  <mat-form-field class="dni-input">
+    <mat-label>Escanea el DNI del asistente</mat-label>
+    <input
+      matInput
+      #dniInput
+      (input)="onDniInput($any($event.target).value)"
+      placeholder="Ej: 12345678"
+      autocomplete="off"
+      autofocus
+    />
+    @if (mensaje()) {
+      <mat-icon matSuffix [class.mensaje-exito]="esExito()" [class.mensaje-error]="!esExito()">
+        {{ esExito() ? 'check_circle' : 'error' }}
+      </mat-icon>
+    }
+  </mat-form-field>
+
+  @if (asistenteEncontrado(); as asistente) {
+    <div class="asistente-card">
+      <h2 class="nombre">{{ asistente.apellidos_nombres }}</h2>
+      <p class="dni">DNI: {{ asistente.dni }}</p>
+      @if (!asistente.asistio) {
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="registrarAsistencia(asistente)"
+          class="btn-asistir"
+        >
+          Registrar Asistencia
+        </button>
+      } @else {
+        <p class="estado-asistio">✅ Asistencia ya registrada</p>
+      }
+    </div>
+  }
+
+  @if (mensaje()) {
+    <div class="mensaje" [class.exito]="esExito()" [class.error]="!esExito()">
+      {{ mensaje() }}
+    </div>
+  }
+</div> -->

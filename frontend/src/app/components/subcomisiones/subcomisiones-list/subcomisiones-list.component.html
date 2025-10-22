@@ -1,0 +1,39 @@
+<section class="p-6 max-w-3xl mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Gestión de Subcomisiones</h2>
+    <button mat-raised-button color="primary" (click)="abrirFormulario()">
+      + Nueva Subcomisión
+    </button>
+  </div>
+
+  <hr class="my-4" />
+
+  <div>
+    <h3 class="text-lg font-semibold mb-2">Listado</h3>
+
+    @if (loading()) {
+      <p>Cargando subcomisiones...</p>
+    } @else if (subcomisiones().length === 0) {
+      <p>No hay subcomisiones registradas.</p>
+    } @else {
+      <div class="subcomisiones-grid">
+        @for (sub of subcomisiones(); track sub.id) {
+          <mat-card class="subcomision-card">
+            <mat-card-header>
+              <mat-card-title>{{ sub.nombre }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <span class="estado-badge" [class.activo]="sub.activo" [class.inactivo]="!sub.activo">
+                {{ sub.activo ? 'Activa' : 'Inactiva' }}
+              </span>
+            </mat-card-content>
+            <mat-card-actions>
+              <button mat-button color="accent" (click)="abrirFormulario(sub)">Editar</button>
+              <button mat-button color="warn" (click)="delete(sub.id)">Eliminar</button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+    }
+  </div>
+</section>

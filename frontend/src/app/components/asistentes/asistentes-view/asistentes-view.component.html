@@ -1,0 +1,52 @@
+<!-- src/app/components/asistentes/asistentes-view/asistentes-view.component.html -->
+<div class="max-w-4xl mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold">Detalle del Asistente</h2>
+    <button mat-stroked-button color="primary" (click)="volver()">
+      <mat-icon>arrow_back</mat-icon> Volver al listado
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p>Cargando...</p>
+  } @else if (asistente()) {
+    <!-- ✅ Usamos asistente() para acceder al valor -->
+    <mat-card class="mb-6">
+      <mat-card-header>
+        <mat-card-title>{{ asistente()!.apellidos_nombres }}</mat-card-title>
+        <mat-card-subtitle>ID: {{ asistente()!.id }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <div>
+          <p><strong>Subcomisión:</strong> {{ subcomision()?.nombre || '—' }}</p>
+          <p><strong>Responsables:</strong> {{ asistente()!.responsables || '—' }}</p>
+          <p><strong>DNI:</strong> {{ asistente()!.dni || '—' }}</p>
+          <p><strong>Celular:</strong> {{ asistente()!.celular || '—' }}</p>
+          <p><strong>Cargo:</strong> {{ asistente()!.cargo || '—' }}</p>
+        </div>
+        <div>
+          <p><strong>Comunidad Nativa:</strong> {{ asistente()!.comunidad_nativa || '—' }}</p>
+          <p><strong>Distrito:</strong> {{ asistente()!.distrito || '—' }}</p>
+          <p><strong>Asistió:</strong> 
+            <span [class.text-green-600]="asistente()!.asistio" [class.text-red-500]="!asistente()!.asistio">
+              {{ asistente()!.asistio ? 'Sí' : 'No' }}
+            </span>
+          </p>
+          <p><strong>Fecha de registro:</strong> {{ asistente()!.fecha_registro | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="flex gap-3">
+      <button mat-raised-button color="primary" 
+              (click)="editarAsistente()">
+        <mat-icon>edit</mat-icon> Editar
+      </button>
+      <button mat-raised-button color="accent" (click)="volver()">
+        <mat-icon>list</mat-icon> Listado
+      </button>
+    </div>
+  } @else {
+    <p>No se encontró el asistente.</p>
+  }
+</div>
